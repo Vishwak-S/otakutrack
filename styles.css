@@ -1,0 +1,82 @@
+/* General */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f2f2f2;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* Floating Add Button */
+#quickAddBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cards */
+.progress-card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 150px;
+}
+
+.progress-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Search Results */
+#searchResults {
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+/* Notifications */
+#notificationContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.notification {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+.notification.success { background: #4caf50; }
+.notification.error { background: #f44336; }
+
+/* Trending / Recommendations */
+.trending-card, .recommendation-card {
+    width: 120px;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}

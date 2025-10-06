@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Header -->
+    <header class="bg-gradient p-3 text-white text-center">
+        <h1>OtakuTrack</h1>
+        <p>Track your anime progress, discover new series!</p>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container my-4">
+        <div class="row text-center stats">
+            <div class="col">
+                <h4 id="totalAnimeCount">0</h4>
+                <p>Total Anime</p>
+            </div>
+            <div class="col">
+                <h4 id="totalEpisodesCount">0</h4>
+                <p>Episodes Watched</p>
+            </div>
+            <div class="col">
+                <h4 id="totalHoursCount">0</h4>
+                <p>Hours Viewed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container mb-4">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search Anime...">
+        <div id="searchResults" class="list-group mt-2"></div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="container mb-4">
+        <div class="d-flex justify-content-between mb-3">
+            <div>
+                <button class="btn btn-outline-primary filter-btn active" data-filter="all">All</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="watching">Watching</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div>
+                <button class="btn btn-outline-secondary view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                <button class="btn btn-outline-secondary view-btn" data-view="list"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+        <div id="currentProgressItems"></div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="container mb-4">
+        <h3>Trending Anime</h3>
+        <div id="trendingContent" class="d-flex flex-wrap gap-3"></div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="container mb-4">
+        <h3>Recommended Anime</h3>
+        <div id="recommendations" class="d-flex flex-wrap gap-3"></div>
+    </section>
+
+    <!-- Floating Add Button -->
+    <button id="quickAddBtn" class="btn btn-primary rounded-circle"><i class="fas fa-plus"></i></button>
+
+    <!-- Progress Modal -->
+    <div class="modal fade" id="progressModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Anime</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalAnimeImage" src="" class="img-fluid mb-2" alt="">
+                    <input id="mediaTitle" type="text" class="form-control mb-2" readonly>
+                    <input id="currentChapter" type="number" class="form-control mb-2" placeholder="Current Episode">
+                    <input id="totalChapters" type="number" class="form-control mb-2" placeholder="Total Episodes">
+                    <input id="userRating" type="number" class="form-control mb-2" placeholder="Rating (1-10)">
+                    <select id="statusSelectModal" class="form-select mb-2">
+                        <option value="watching">Watching</option>
+                        <option value="completed">Completed</option>
+                        <option value="on_hold">On Hold</option>
+                        <option value="dropped">Dropped</option>
+                        <option value="plan_to_watch">Plan to Watch</option>
+                    </select>
+                    <div class="progress mb-2">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p id="progressPercentage" class="text-end mb-0">0%</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="removeAnimeBtn" class="btn btn-danger">Remove</button>
+                    <button id="saveProgressBtn" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
